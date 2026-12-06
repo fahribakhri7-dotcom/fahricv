@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Fahri Husaeni Bakhri </title>
+  <meta name="description" content="Profil, CV, dan portofolio profesional.">
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --ink: #1e2a25;
+      --muted: #6b766f;
+      --green: #1f5c4a;
+      --green-dark: #143d31;
+      --terra: #d9663b;
+      --line: #e8e2d6;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(31, 92, 74, 0.08);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #101a16;
+      --surface: #17241f;
+      --ink: #f1ece2;
+      --muted: #9aa8a0;
+      --green: #4fb596;
+      --green-dark: #2f8a70;
+      --terra: #f08a5d;
+      --line: #263630;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      transition: background .3s, color .3s;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, 92%); margin: 0 auto; }
+    section { padding: 90px 0; }
+
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.2; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--terra);
+      margin-bottom: 10px;
+    }
+    .section-title { font-size: clamp(28px, 4vw, 40px); margin-bottom: 14px; }
+    .section-sub { color: var(--muted); max-width: 620px; margin-bottom: 44px; }
+
+    /* ===== NAV ===== */
+    header.nav-wrap { position: fixed; top: 14px; left: 0; right: 0; z-index: 50; }
+    nav {
+      width: min(1080px, 92%); margin: 0 auto;
+      background: color-mix(in srgb, var(--surface) 85%, transparent);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 14px 10px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .logo { font-family: var(--serif); font-weight: 700; font-size: 20px; color: var(--green); }
+    .logo b { color: var(--terra); }
+    .menu { display: flex; gap: 6px; list-style: none; align-items: center; }
+    .menu a {
+      display: block; padding: 8px 16px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; color: var(--muted);
+      transition: .2s;
+    }
+    .menu a:hover, .menu a.active { background: var(--green); color: #fff; }
+    [data-theme="dark"] .menu a:hover, [data-theme="dark"] .menu a.active { color: #0d1612; }
+    .tools { display: flex; gap: 8px; align-items: center; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--line); background: transparent; color: var(--ink);
+      cursor: pointer; font-size: 17px;
+    }
+    .burger { display: none; }
+
+    /* ===== HERO ===== */
+    #home {
+      min-height: 100vh; display: flex; align-items: center;
+      padding-top: 120px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(217,102,59,.16), transparent 40%),
+        radial-gradient(circle at 10% 90%, rgba(31,92,74,.14), transparent 45%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 50px; align-items: center; }
+    .hero h1 { font-size: clamp(40px, 6vw, 68px); letter-spacing: -1px; }
+    .hero h1 span { color: var(--green); font-style: italic; }
+    .role { font-size: 20px; color: var(--muted); margin: 14px 0 26px; min-height: 34px; }
+    .role strong { color: var(--terra); }
+    .cursor { border-right: 2px solid var(--terra); margin-left: 2px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { border-color: transparent; } }
+    .hero p.lead { max-width: 520px; color: var(--muted); margin-bottom: 30px; }
+    .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      padding: 13px 28px; border-radius: 999px; font-weight: 700; font-size: 15px;
+      border: 2px solid var(--green); cursor: pointer; transition: .25s; display: inline-block;
+    }
+    .btn.primary { background: var(--green); color: #fff; }
+    [data-theme="dark"] .btn.primary { color: #0d1612; }
+    .btn.primary:hover { background: var(--green-dark); border-color: var(--green-dark); transform: translateY(-2px); }
+    .btn.ghost { background: transparent; color: var(--green); }
+    .btn.ghost:hover { background: var(--green); color: #fff; }
+    .socials { display: flex; gap: 10px; margin-top: 34px; }
+    .socials a {
+      width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line);
+      display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--green);
+      background: var(--surface); transition: .25s;
+    }
+    .socials a:hover { background: var(--terra); color: #fff; border-color: var(--terra); transform: translateY(-3px); }
+
+    .avatar-wrap { position: relative; justify-self: center; }
+    .avatar {
+      width: min(340px, 70vw); aspect-ratio: 1;
+      border-radius: 62% 38% 55% 45% / 48% 55% 45% 52%;
+      background: linear-gradient(145deg, var(--green), var(--terra));
+      display: grid; place-items: center;
+      font-family: var(--serif); font-size: 96px; color: #fff;
+      box-shadow: 0 25px 60px rgba(31,92,74,.3);
+      animation: morph 9s ease-in-out infinite;
+      background-size: cover; background-position: center;
+    }
+    @keyframes morph {
+      50% { border-radius: 40% 60% 42% 58% / 58% 42% 58% 42%; }
+    }
+
+    /* ===== ABOUT ===== */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+    .about-text p { color: var(--muted); margin-bottom: 16px; }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .info {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 14px; padding: 16px 18px;
+    }
+    .info small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; display: block; }
+    .info b { font-size: 15px; word-break: break-word; }
+
+    /* ===== SKILLS ===== */
+    #skills { background: var(--surface); border-block: 1px solid var(--line); }
+    .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .skill-card {
+      background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 22px; transition: .25s;
+    }
+    .skill-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .skill-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 12px; }
+    .skill-top span { color: var(--terra); }
+    .track { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+    .fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--terra)); border-radius: 99px; transition: width 1.2s ease; }
+
+    /* ===== RESUME ===== */
+    .resume-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+    .col-title { font-size: 24px; margin-bottom: 26px; display: flex; align-items: center; gap: 10px; }
+    .col-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .timeline { border-left: 2px solid var(--line); padding-left: 28px; }
+    .t-item { position: relative; margin-bottom: 30px; }
+    .t-item::before {
+      content: ""; position: absolute; left: -37px; top: 6px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--bg); border: 4px solid var(--terra);
+    }
+    .t-year {
+      display: inline-block; background: color-mix(in srgb, var(--terra) 15%, transparent);
+      color: var(--terra); padding: 2px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    }
+    .t-item h3 { font-size: 18px; margin: 8px 0 2px; }
+    .t-item em { color: var(--green); font-style: normal; font-weight: 600; font-size: 14px; }
+    .t-item p, .t-item li { color: var(--muted); font-size: 14px; }
+    .t-item ul { margin: 8px 0 0 18px; }
+
+    /* ===== PORTFOLIO ===== */
+    #portfolio { background: var(--surface); border-block: 1px solid var(--line); }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+    .filters button {
+      padding: 9px 22px; border-radius: 99px; border: 1px solid var(--line);
+      background: var(--bg); color: var(--muted); font-weight: 600; cursor: pointer;
+      font-family: inherit; transition: .2s;
+    }
+    .filters button.active, .filters button:hover { background: var(--green); color: #fff; border-color: var(--green); }
+    [data-theme="dark"] .filters button.active, [data-theme="dark"] .filters button:hover { color: #0d1612; }
+    .work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+    .work {
+      border-radius: var(--radius); overflow: hidden; background: var(--bg);
+      border: 1px solid var(--line); transition: .3s;
+    }
+    .work:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .work.hide { display: none; }
+    .thumb { height: 180px; display: grid; place-items: center; font-family: var(--serif); font-size: 42px; color: rgba(255,255,255,.9); position: relative; overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s; }
+    .work:hover .thumb img { transform: scale(1.05); }
+    .thumb a { display: block; width: 100%; height: 100%; }
+    .g1 { background: linear-gradient(135deg, #1f5c4a, #3e9c7e); }
+    .g2 { background: linear-gradient(135deg, #d9663b, #f2a65a); }
+    .g3 { background: linear-gradient(135deg, #2c3e6b, #5b7bd1); }
+    .g4 { background: linear-gradient(135deg, #7a3b69, #c06c9e); }
+    .work-info { padding: 18px 20px 22px; }
+    .tag { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--terra); }
+    .work-info h3 { font-size: 19px; margin: 4px 0; }
+    .work-info p { color: var(--muted); font-size: 14px; }
+
+    /* ===== CONTACT ===== */
+    .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; }
+    .c-card {
+      display: flex; gap: 16px; align-items: center;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 14px; padding: 18px 20px; margin-bottom: 14px;
+    }
+    .c-ico {
+      width: 46px; height: 46px; border-radius: 12px; flex: none;
+      background: var(--green); color: #fff; display: grid; place-items: center; font-weight: 700;
+    }
+    [data-theme="dark"] .c-ico { color: #0d1612; }
+    .c-card small { color: var(--muted); display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+    form {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow);
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    input, textarea {
+      width: 100%; padding: 13px 16px; margin-bottom: 14px;
+      border: 1px solid var(--line); border-radius: 12px;
+      background: var(--bg); color: var(--ink); font: inherit;
+    }
+    input:focus, textarea:focus { outline: 2px solid var(--green); border-color: transparent; }
+    textarea { min-height: 130px; resize: vertical; }
+    .form-note { margin-top: 12px; font-size: 14px; color: var(--green); display: none; }
+
+    footer { text-align: center; padding: 30px 0; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+    /* ===== REVEAL ===== */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s, transform .7s; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 860px) {
+      .hero-grid, .about-grid, .resume-grid, .contact-grid { grid-template-columns: 1fr; }
+      .avatar-wrap { order: -1; }
+      .burger { display: grid; place-items: center; }
+      .menu {
+        position: absolute; top: 70px; left: 4%; right: 4%;
+        flex-direction: column; background: var(--surface);
+        border: 1px solid var(--line); border-radius: 22px; padding: 14px;
+        display: none; box-shadow: var(--shadow);
+      }
+      .menu.open { display: flex; }
+      .menu a { text-align: center; }
+      section { padding: 70px 0; }
+    }
+    @media (max-width: 480px) {
+      .row, .info-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="nav-wrap">
+    <nav>
+      <a href="#home" class="logo"> ROZESSY<b> </b></a>
+      <ul class="menu" id="menu">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="tools">
+        <button class="icon-btn" id="theme" aria-label="Ganti tema">🌙</button>
+        <button class="icon-btn burger" id="burger" aria-label="Menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HOME ===== -->
+    <section id="home">
+      <div class="container hero-grid hero">
+        <div>
+          <span class="eyebrow">Assalamu'alaikum, saya</span>
+          <h1> Fahri <span>Husaeni </span> Bakhri</h1>
+          <p class="role"><strong id="typed"></strong><span class="cursor"></span></p>
+          <p class="lead">Menggabungkan keahlian akademis dan praktik di dunia teknologi untuk menciptakan solusi digital yang rapi, fungsional, dan berdampak.</p>
+          <div class="btns">
+            <a href="#portfolio" class="btn primary">Lihat Portofolio</a>
+            <a href="#contact" class="btn ghost">Hubungi Saya</a>
+          </div>
+          <div class="socials">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+            <a href="#" aria-label="GitHub">GH</a>
+            <a href="#" aria-label="Facebook">FB</a>
+          </div>
+        </div>
+        <div class="avatar-wrap">
+          <div class="avatar" style="background-image: url('fahri\ gtg.jpeg');"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+      <div class="container">
+        <span class="eyebrow">Tentang</span>
+        <h2 class="section-title">Mengenal saya lebih dekat</h2>
+        <p class="section-sub">Sedikit cerita tentang latar belakang, keahlian, dan cara saya bekerja.</p>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p> Saya Lulusan SMK jurusan Multimedia yang kreatif, disiplin, dan cepat belajar, dengan keterampilan desain grafis, penyuntingan video, fotografi, dan animasi dasar.</p>
+            <p> Berpengalaman mengerjakan proyek konten visual selama praktik kerja lapangan (PKL) dan kegiatan sekolah.</p>
+            <p> Siap berkontribusi sebagai desainer grafis, video editor, atau content creator, serta terbuka untuk terus berkembang dalam tim.</p>
+          </div>
+          <div class="reveal">
+            <div class="info-grid">
+              <div class="info"><small>Tanggal Lahir</small><b>16 Februari 2008 </b></div>
+              <div class="info"><small>Kota</small><b>Bengkulu, Indonesia</b></div>
+              <div class="info"><small>Pendidikan</small><b> S1 Sistem Informasi</b></div>
+              <div class="info"><small>Freelance</small><b>Tersedia</b></div>
+              <div class="info"><small>Email</small><b>Fahri.ph2407@email.com</b></div>
+              <div class="info"><small>Telepon</small><b>+62 822-8787-9085</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills">
+      <div class="container">
+        <span class="eyebrow">Keahlian</span>
+        <h2 class="section-title">Yang saya kuasai</h2>
+        <p class="section-sub">Teknologi dan tools yang saya gunakan sehari-hari.</p>
+        <div class="skill-grid">
+          <div class="skill-card reveal"><div class="skill-top">Photoshop<span>75%</span></div><div class="track"><div class="fill" data-w="75"></div></div></div>
+          <div class="skill-card reveal"><div class="skill-top"> EXcel <span>75%</span></div><div class="track"><div class="fill" data-w="75"></div></div></div>
+          <div class="skill-card reveal"><div class="skill-top"> Coreldraw <span>70%</span></div><div class="track"><div class="fill" data-w="70"></div></div></div>
+          <div class="skill-card reveal"><div class="skill-top"> Adobe Flash <span>55%</span></div><div class="track"><div class="fill" data-w="55"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RESUME ===== -->
+    <section id="resume">
+      <div class="container">
+        <span class="eyebrow">Resume</span>
+        <h2 class="section-title">Pendidikan &amp; pengalaman</h2>
+        <p class="section-sub">Perjalanan akademik dan karier saya sejauh ini.</p>
+        <div class="resume-grid">
+          <div class="reveal">
+            <h3 class="col-title">Pendidikan</h3>
+            <div class="timeline">
+              <div class="t-item">
+                <span class="t-year">2026 – now </span>
+                <h3>S1 Sistem Informasi</h3>
+                <em>Universitas airlangga, Kota Surabaya</em>
+                <p>pendidikan sekarang.</p>
+              </div>
+              <div class="t-item">
+                <span class="t-year">2023 – 2026</span>
+                <h3>SMKN 4 Bengkulu Utara</h3>
+                <em> Bengkulu Utara </em>
+                <p>Lulus dengan predikat Terbaik.</p>
+              </div>
+              <div class="t-item">
+                <span class="t-year">2020 – 2023</span>
+                <h3>MTS AL-Iqra Karang Pulau </h3>
+                <em> Bengkulu Utara </em>
+              </div>
+            </div>
+          </div>
+          <div class="reveal">
+            <h3 class="col-title">Pengalaman</h3>
+            <div class="timeline">
+              <div class="t-item">
+                <span class="t-year">2026 </span>
+                <h3>Anak &amp; Magang </h3>
+                <em>RGS Bengkulu</em>
+                <ul>
+                  <li>Membuat Desaign Baju.</li>
+                  <li>Mencetak hasil design baju .</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PORTFOLIO ===== -->
+    <section id="portfolio">
+      <div class="container">
+        <span class="eyebrow">Portofolio</span>
+        <h2 class="section-title">Karya pilihan</h2>
+        <p class="section-sub">Beberapa proyek dan prestasi yang pernah saya raih. Klik gambar untuk melihat versi penuh.</p>
+        <div class="filters" id="filters">
+          <button class="active" data-f="all">Semua</button>
+          <button data-f="prestasi">Prestasi</button>
+        </div>
+        <div class="work-grid">
+
+          <!-- Prestasi & sertifikat -->
+          <article class="work" data-c="prestasi">
+            <div class="thumb g1">
+              <a href="s 1.jpeg" target="_blank" rel="noopener">
+                <img src="s 1.jpeg" alt="Piagam Juara II Kelas XI Multimedia" loading="lazy">
+              </a>
+            </div>
+            <div class="work-info"><span class="tag">Prestasi</span><h3>Juara II Kelas XI Multimedia</h3><p>SMKN 4 Bengkulu Utara, semester ganjil 2024/2025, rata-rata nilai 87,30.</p></div>
+          </article>
+
+          <article class="work" data-c="prestasi">
+            <div class="thumb g2">
+              <a href="s2 .jpeg" target="_blank" rel="noopener">
+                <img src="s2 .jpeg" alt="Sertifikat Kompetensi Desain Komunikasi Grafis" loading="lazy">
+              </a>
+            </div>
+            <div class="work-info"><span class="tag">Sertifikat</span><h3>Kompetensi Desain Komunikasi Grafis</h3><p>Uji Kompetensi Keahlian, 13–15 April 2026, predikat Kompeten.</p></div>
+          </article>
+
+          <article class="work" data-c="prestasi">
+            <div class="thumb g3">
+              <a href="s3.jpeg" target="_blank" rel="noopener">
+                <img src="s3.jpeg" alt="Piagam Juara IV Lomba Futsal" loading="lazy">
+              </a>
+            </div>
+            <div class="work-info"><span class="tag">Prestasi</span><h3>Juara IV Lomba Futsal</h3><p>Tingkat SMP/MTs se-Kabupaten Bengkulu Utara, SMKN 5 Bengkulu Utara Cup 2022.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+      <div class="container">
+        <span class="eyebrow">Kontak</span>
+        <h2 class="section-title">Mari bekerja sama</h2>
+        <p class="section-sub">Punya proyek atau ingin berdiskusi? Kirim pesan, saya akan membalas secepatnya.</p>
+        <div class="contact-grid">
+          <div class="reveal">
+            <div class="c-card"><div class="c-ico">⌂</div><div><small>Alamat</small>Jl.Timor Timur Karang Pulau.Rw 1, Bengkulu</div></div>
+            <div class="c-card"><div class="c-ico">✆</div><div><small>Telepon</small>+62 822-8787-9085</div></div>
+            <div class="c-card"><div class="c-ico">@</div><div><small>Email</small>Fahri.ph2407@email.com</div></div>
+          </div>
+          <form id="form" class="reveal">
+            <div class="row">
+              <input type="text" name="nama" placeholder="Nama Anda" required>
+              <input type="email" name="email" placeholder="Email Anda" required>
+            </div>
+            <input type="text" name="subjek" placeholder="Subjek" required>
+            <textarea name="pesan" placeholder="Pesan" required></textarea>
+            <button type="submit" class="btn primary">Kirim Pesan</button>
+            <p class="form-note" id="note">Terima kasih! Aplikasi email Anda akan terbuka untuk mengirim pesan.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Nama Lengkap Anda. Seluruh hak cipta dilindungi.</div>
+  </footer>
+
+  <script>
+    // Tahun otomatis
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Tema terang / gelap
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme');
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved) root.setAttribute('data-theme', saved);
+    } catch (e) {}
+    const syncIcon = () => themeBtn.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+    syncIcon();
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncIcon();
+    });
+
+    // Menu mobile
+    const menu = document.getElementById('menu');
+    document.getElementById('burger').addEventListener('click', () => menu.classList.toggle('open'));
+    menu.addEventListener('click', e => { if (e.target.tagName === 'A') menu.classList.remove('open'); });
+
+    // Efek mengetik
+    const roles = ['Mahasiswa', 'Designer', 'Freelance'];
+    const typed = document.getElementById('typed');
+    let r = 0, c = 0, del = false;
+    (function tick() {
+      const word = roles[r];
+      typed.textContent = word.slice(0, c);
+      if (!del && c < word.length) { c++; setTimeout(tick, 90); }
+      else if (!del) { del = true; setTimeout(tick, 1400); }
+      else if (c > 0) { c--; setTimeout(tick, 45); }
+      else { del = false; r = (r + 1) % roles.length; setTimeout(tick, 300); }
+    })();
+
+    // Reveal + animasi skill saat di-scroll
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('show');
+        const fill = en.target.querySelector('.fill');
+        if (fill) fill.style.width = fill.dataset.w + '%';
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Menu aktif sesuai posisi scroll
+    const links = document.querySelectorAll('.menu a');
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section').forEach(s => spy.observe(s));
+
+    // Filter portofolio (data-c boleh berisi beberapa kategori, dipisah spasi)
+    document.getElementById('filters').addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      document.querySelectorAll('#filters button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      document.querySelectorAll('.work').forEach(w => {
+        const cats = w.dataset.c.split(' ');
+        w.classList.toggle('hide', b.dataset.f !== 'all' && !cats.includes(b.dataset.f));
+      });
+    });
+
+    // Form kontak (membuka aplikasi email)
+    document.getElementById('form').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target;
+      const body = `Nama: ${f.nama.value}\nEmail: ${f.email.value}\n\n${f.pesan.value}`;
+      document.getElementById('note').style.display = 'block';
+      location.href = `mailto:nama@email.com?subject=${encodeURIComponent(f.subjek.value)}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</body>
+</html>
